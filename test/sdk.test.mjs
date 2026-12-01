@@ -55,9 +55,22 @@ test('number reuse preserves pending results, the retry delay and the order expi
   assert.equal(received.length, 4);
 });
 
-test('all 61 methods use the original wire paths, verbs, names, parameters and auth',async t=>{
+test('Rental quotes validate days and send the documented query without extending an order', async t => {
   const {state,received,client}=await mock(t);
-  assert.equal(cases.length,61);
+  state.body={status:1,data:{price:8.4}};
+  assert.deepEqual(await client.rental.getProlongPrice({id:12345,days:7}),state.body);
+  const query=received[0].url.searchParams;
+  assert.equal(query.get('method'),'get_prolong_price');
+  assert.equal(query.get('id'),'12345');
+  assert.equal(query.get('days'),'7');
+  assert.equal(query.get('apikey'),secret);
+  await assert.rejects(client.rental.getProlongPrice({id:12345}),ValidationError);
+  assert.equal(received.length,1);
+});
+
+test('all 62 methods use the original wire paths, verbs, names, parameters and auth',async t=>{
+  const {state,received,client}=await mock(t);
+  assert.equal(cases.length,62);
   for(const c of cases) {
     received.length=0;state.body=c.response;
     const result=await client[c.family][c.jsName](c.params);

@@ -173,6 +173,10 @@ export class Rental {
     return this.transport.request("rental.getSms", params, options) as Promise<T.RentalGetSmsResponse>;
   }
 
+  getProlongPrice(params: T.RentalGetProlongPriceParams, options: RequestOptions = {}): Promise<T.RentalGetProlongPriceResponse> {
+    return this.transport.request("rental.getProlongPrice", params, options) as Promise<T.RentalGetProlongPriceResponse>;
+  }
+
   prolong(params: T.RentalProlongParams, options: RequestOptions = {}): Promise<T.RentalProlongResponse> {
     return this.transport.request("rental.prolong", params, options) as Promise<T.RentalProlongResponse>;
   }
