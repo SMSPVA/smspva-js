@@ -1,6 +1,6 @@
 {
   "name": "smspva-sdk",
-  "version": "0.1.0-alpha.4",
+  "version": "0.1.0",
   "description": "Official JavaScript and TypeScript SDK for SMSPVA SMS activation, phone number rental and private email APIs",
   "license": "MIT",
   "type": "module",
@@ -46,7 +46,7 @@
   "homepage": "https://smspva.com/",
   "publishConfig": {
     "access": "public",
-    "tag": "alpha"
+    "tag": "latest"
   },
   "keywords": [
     "smspva",

@@ -1,27 +1,27 @@
 # SMSPVA JavaScript and TypeScript SDK
 
-[![CI](https://github.com/SMSPVA/smspva-js/actions/workflows/ci.yml/badge.svg)](https://github.com/SMSPVA/smspva-js/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/SMSPVA/smspva-js/blob/main/LICENSE) ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
+[![CI](https://github.com/SMSPVA/smspva-js/actions/workflows/ci.yml/badge.svg)](https://github.com/SMSPVA/smspva-js/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/SMSPVA/smspva-js/blob/main/LICENSE)
 
 Official JavaScript and TypeScript client for [SMSPVA](https://smspva.com/), a service for receiving verification SMS, renting phone numbers and renting private email addresses. Use the asynchronous client in Node.js applications, with ESM and CommonJS builds and TypeScript declarations included.
 
-Requires Node.js 22.16 or later. Uses native fetch and has no runtime dependencies. This package is an alpha release.
+Requires Node.js 22.16 or later. Uses native fetch and has no runtime dependencies.
 
 ## Installation
 
 ```sh
-npm install smspva-sdk@alpha
+npm install smspva-sdk
 # Or pin this release:
-npm install smspva-sdk@0.1.0-alpha.2
+npm install smspva-sdk@0.1.0
 ```
 
 ## API coverage
 
-The SDK provides 61 methods across three APIs:
+The SDK provides 62 methods across three APIs:
 
 | API | Methods | Use it to |
 | --- | --- | --- |
 | Activation V2 | 20 | Request a number, check availability and receive verification SMS. |
-| Rental | 22 | Manage [phone number rentals](https://smspva.com/rent) and retrieve messages for existing orders. |
+| Rental | 23 | Manage [phone number rentals](https://smspva.com/rent) and retrieve messages for existing orders. |
 | Private Email | 14 | Check providers and services, manage [private email rentals](https://smspva.com/rent-mail.html), and read incoming messages. |
 
 Country, service and provider lists come from the live API. Availability and prices can change. Alternative API is not included.
@@ -158,3 +158,9 @@ The SDK preserves `Operator`, `Country`, `Services`, `Rating` and `ServiceRating
 Call the Activation methods in this order: `repeatNumber`, `getPhoneStatus`, `startSms`, `receiveSms`. Use a number previously paid for on the same service and carry the new order ID through the remaining calls. Request a new code in the target service after starting SMS reception.
 
 HTTP 202 with NUMBER_NOT_READY includes retryAfter in seconds. For PHONE_NOT_READY, wait five seconds. Wait 30 seconds between SMS checks while the order is active. Receiving a new paid SMS can incur a charge. If the number request has an uncertain outcome, inspect current orders before retrying.
+
+## Rental pricing and partial results
+
+The SDK includes `getProlongPrice` to quote an active rental extension before paying. Send the order `id` and actual number of `days`; read `data.price` in USD. The quote does not extend the rental. See the [extension price reference](https://docs.smspva.com/en/docs/rental/prolong-price/).
+
+Use optional `operator_prices=1` with countries-by-service or data-by-provider calls to request operator tariffs. Price entries do not imply stock; inspect the corresponding counts. `catalogue_rate` can be absent when no operator has stock. Multi-service creation can return order objects and error strings in the same `data` array even when `status=1`: inspect each item and do not retry the whole purchase automatically. Responses preserve the API values, including string or integer `until` fields.

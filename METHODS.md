@@ -52,6 +52,7 @@ All six packages cover these same 61 methods. Both Python clients use the Python
 | `client.rental.get_orders` | `client.rental.getOrders` | `GET /api/rent.php?method=orders` |
 | `client.rental.activate` | `client.rental.activate` | `GET /api/rent.php?method=activate` |
 | `client.rental.get_sms` | `client.rental.getSms` | `GET /api/rent.php?method=sms` |
+| `client.rental.get_prolong_price` | `client.rental.getProlongPrice` | `GET /api/rent.php?method=get_prolong_price` |
 | `client.rental.prolong` | `client.rental.prolong` | `GET /api/rent.php?method=prolong` |
 | `client.rental.prolong_by_days` | `client.rental.prolongByDays` | `GET /api/rent.php?method=prolong_max` |
 | `client.rental.delete_order` | `client.rental.deleteOrder` | `GET /api/rent.php?method=delete` |

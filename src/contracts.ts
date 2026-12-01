@@ -728,6 +728,15 @@ export const operations: Record<string, Operation> = {
           "type": "integer",
           "example": 1
         }
+      },
+      {
+        "name": "operator_prices",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "example": 1
+        }
       }
     ],
     "action": "get_country_by_service",
@@ -802,7 +811,7 @@ export const operations: Record<string, Operation> = {
         "in": "query",
         "required": true,
         "schema": {
-          "example": "KZ",
+          "example": "UK",
           "type": "string"
         }
       },
@@ -831,6 +840,15 @@ export const operations: Record<string, Operation> = {
         "schema": {
           "type": "string",
           "example": "1"
+        }
+      },
+      {
+        "name": "operator_prices",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "example": 1
         }
       }
     ],
@@ -897,7 +915,7 @@ export const operations: Record<string, Operation> = {
         "in": "query",
         "required": true,
         "schema": {
-          "example": "KZ",
+          "example": "UK",
           "type": "string"
         }
       },
@@ -1060,7 +1078,7 @@ export const operations: Record<string, Operation> = {
         "required": true,
         "schema": {
           "type": "string",
-          "example": "KZ"
+          "example": "UK"
         }
       },
       {
@@ -1069,7 +1087,7 @@ export const operations: Record<string, Operation> = {
         "required": true,
         "schema": {
           "type": "string",
-          "example": "opt6"
+          "example": "opt20"
         }
       },
       {
@@ -1078,7 +1096,7 @@ export const operations: Record<string, Operation> = {
         "required": false,
         "schema": {
           "type": "string",
-          "example": "T-Mobile"
+          "example": "EE_UK"
         }
       },
       {
@@ -1130,7 +1148,7 @@ export const operations: Record<string, Operation> = {
         "required": true,
         "schema": {
           "type": "string",
-          "example": "KZ"
+          "example": "UK"
         }
       },
       {
@@ -1139,7 +1157,7 @@ export const operations: Record<string, Operation> = {
         "required": true,
         "schema": {
           "type": "string",
-          "example": "opt6,opt7,opt8"
+          "example": "opt20,opt77"
         }
       },
       {
@@ -1148,7 +1166,7 @@ export const operations: Record<string, Operation> = {
         "required": false,
         "schema": {
           "type": "string",
-          "example": "T-Mobile"
+          "example": "EE_UK"
         }
       },
       {
@@ -1283,6 +1301,40 @@ export const operations: Record<string, Operation> = {
     "noStock": false,
     "stateful": false
   },
+  "rental.getProlongPrice": {
+    "family": "rental",
+    "jsName": "getProlongPrice",
+    "pyName": "get_prolong_price",
+    "slug": "prolong-price",
+    "path": "/api/rent.php",
+    "method": "GET",
+    "baseUrl": "https://smspva.com",
+    "auth": "required",
+    "params": [
+      {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": 12345
+        }
+      },
+      {
+        "name": "days",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": 7
+        }
+      }
+    ],
+    "action": "get_prolong_price",
+    "pending": false,
+    "noStock": false,
+    "stateful": false
+  },
   "rental.prolong": {
     "family": "rental",
     "jsName": "prolong",
@@ -1351,7 +1403,10 @@ export const operations: Record<string, Operation> = {
         "required": true,
         "schema": {
           "example": "day",
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "day"
+          ]
         }
       },
       {
@@ -1359,8 +1414,10 @@ export const operations: Record<string, Operation> = {
         "in": "query",
         "required": true,
         "schema": {
-          "example": 5,
-          "type": "integer"
+          "example": 3,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
         }
       }
     ],

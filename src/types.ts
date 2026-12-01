@@ -80,14 +80,14 @@ export type RentalGetCountriesParams = Record<string, never>;
 export type RentalGetDefaultServicesResponse = { "status"?: number; "data"?: Array<{ "name"?: string; "service"?: string; "priceForDay"?: string; "img"?: string; "DAYP"?: string; "PROC"?: string }>; "msg"?: string };
 export type RentalGetDefaultServicesParams = Record<string, never>;
 
-export type RentalGetCountriesByServiceResponse = { "status"?: number; "data"?: Record<string, { "service_name"?: string; "price"?: string; "procent_days"?: string; "procent"?: string; "day_step"?: string; "country"?: string; "phoneAmount"?: number }>; "msg"?: string };
-export interface RentalGetCountriesByServiceParams { "service": string; "dtype": string; "dcount"?: number }
+export type RentalGetCountriesByServiceResponse = { "status"?: number; "data"?: Record<string, { "service_name"?: string; "price"?: string; "procent_days"?: string; "procent"?: string; "day_step"?: string; "country"?: string; "phoneAmount"?: number; "service"?: string; "totalCount"?: number; "count"?: Record<string, number>; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }>; "catalogue_rate"?: { "operator"?: string; "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number } }>; "msg"?: string };
+export interface RentalGetCountriesByServiceParams { "service": string; "dtype": string; "dcount"?: number; "operator_prices"?: number }
 
 export type RentalGetDataResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "count"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number }>; "totalAmount"?: number }; "msg"?: string };
 export interface RentalGetDataParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string }
 
-export type RentalGetDataWithProvidersResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number; "count"?: Record<string, number>; "totalCount"?: number }>; "totalAmount"?: number; "allOperators"?: Array<string> }; "msg"?: string };
-export interface RentalGetDataWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string }
+export type RentalGetDataWithProvidersResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number; "count"?: Record<string, number>; "totalCount"?: number; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }> }>; "totalAmount"?: number; "allOperators"?: Array<string> }; "msg"?: string };
+export interface RentalGetDataWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string; "operator_prices"?: number }
 
 export type RentalGetCountResponse = { "status"?: number; "data"?: (Record<string, number> | number); "msg"?: string };
 export interface RentalGetCountParams { "country": string; "dtype"?: string; "dcount"?: number }
@@ -104,16 +104,16 @@ export type RentalGetCanadaPaypalDaysParams = Record<string, never>;
 export type RentalGetMinimumPaypalDaysResponse = { "status"?: number; "data"?: { "Days"?: number; "Status"?: number; "Message"?: string }; "msg"?: string };
 export interface RentalGetMinimumPaypalDaysParams { "country": string; "service": string }
 
-export type RentalCreateResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: string }; "msg"?: string };
+export type RentalCreateResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: (number | string) }; "msg"?: string };
 export interface RentalCreateParams { "dtype": string; "dcount": number; "country": string; "service": string; "provider"?: string; "partner_key"?: string }
 
-export type RentalCreateMultiResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: string }; "msg"?: string };
+export type RentalCreateMultiResponse = { "status"?: number; "data"?: Array<({ "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: (number | string) } | string)>; "msg"?: string };
 export interface RentalCreateMultiParams { "dtype": string; "dcount": number; "country": string; "services": string; "provider"?: string; "partner_key"?: string }
 
 export type RentalAddServiceToOrderResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "service"?: string; "until"?: number } };
 export interface RentalAddServiceToOrderParams { "id": number; "service": string; "pnumber": string; "rent_days"?: number }
 
-export type RentalGetOrdersResponse = { "status"?: number; "data"?: Array<{ "id"?: number; "scode"?: string; "sname"?: string; "state"?: number; "pnumber"?: string; "ccode"?: string; "cname"?: string; "hasnewsms"?: boolean; "until"?: number; "canprolong"?: boolean; "canprolongmax"?: number; "canprolonguntil"?: number; "lastonline"?: number }> };
+export type RentalGetOrdersResponse = { "status"?: number; "data"?: Array<{ "id"?: number; "scode"?: string; "sname"?: string; "state"?: number; "pnumber"?: string; "ccode"?: string; "cname"?: string; "hasnewsms"?: boolean; "until"?: number; "canprolong"?: boolean; "canprolongmax"?: number; "canprolonguntil"?: number; "lastonline"?: number; "provider"?: string }> };
 export type RentalGetOrdersParams = Record<string, never>;
 
 export type RentalActivateResponse = { "status"?: number; "data"?: Array<{ "id"?: number }> };
@@ -122,11 +122,14 @@ export interface RentalActivateParams { "id": number }
 export type RentalGetSmsResponse = { "status"?: number; "data"?: { "SmsList"?: Array<{ "text"?: string; "sender"?: string; "date"?: number }>; "OtherSms"?: Array<unknown> } };
 export interface RentalGetSmsParams { "id": number }
 
+export type RentalGetProlongPriceResponse = { "status"?: number; "data"?: { "price"?: number }; "msg"?: string };
+export interface RentalGetProlongPriceParams { "id": number; "days": number }
+
 export type RentalProlongResponse = { "status"?: number };
 export interface RentalProlongParams { "id": number; "dtype": string; "dcount": number }
 
 export type RentalProlongByDaysResponse = { "status"?: number };
-export interface RentalProlongByDaysParams { "id": number; "dtype": string; "dcount": number }
+export interface RentalProlongByDaysParams { "id": number; "dtype": "day"; "dcount": number }
 
 export type RentalDeleteOrderResponse = { "status"?: number; "data"?: { "id"?: number }; "msg"?: string };
 export interface RentalDeleteOrderParams { "id": number }
@@ -134,7 +137,7 @@ export interface RentalDeleteOrderParams { "id": number }
 export type RentalGetHistoryResponse = { "status"?: number; "data"?: Array<{ "orderId"?: number; "resourceCode"?: string; "number"?: string; "branchId"?: number; "haveSms"?: boolean; "isAvailForRestore"?: boolean; "days"?: number; "country"?: string; "begin"?: number; "end"?: number; "closed"?: number }> };
 export interface RentalGetHistoryParams { "skip"?: number; "take"?: number }
 
-export type RentalGetRestoreCostResponse = { "status"?: number; "data"?: { "ccode"?: string; "scode"?: string; "price"?: number; "sname"?: string; "pnumber"?: string; "outdays"?: number; "orderid"?: number; "prolongTo"?: number }; "msg"?: string };
+export type RentalGetRestoreCostResponse = { "status"?: number; "data"?: { "ccode"?: string; "scode"?: string; "price"?: number; "sname"?: string; "pnumber"?: string; "outdays"?: number; "orderid"?: number; "prolongTo"?: number; "operator"?: string }; "msg"?: string };
 export interface RentalGetRestoreCostParams { "id": number }
 
 export type RentalRestoreResponse = ({ "status": number; "data": { "id": number } } | { "status": number; "msg": string });
