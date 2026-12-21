@@ -80,20 +80,20 @@ export type RentalGetCountriesParams = Record<string, never>;
 export type RentalGetDefaultServicesResponse = { "status"?: number; "data"?: Array<{ "name"?: string; "service"?: string; "priceForDay"?: string; "img"?: string; "DAYP"?: string; "PROC"?: string }>; "msg"?: string };
 export type RentalGetDefaultServicesParams = Record<string, never>;
 
-export type RentalGetCountriesByServiceResponse = { "status"?: number; "data"?: Record<string, { "service_name"?: string; "price"?: string; "procent_days"?: string; "procent"?: string; "day_step"?: string; "country"?: string; "phoneAmount"?: number; "service"?: string; "totalCount"?: number; "count"?: Record<string, number>; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }>; "catalogue_rate"?: { "operator"?: string; "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number } }>; "msg"?: string };
-export interface RentalGetCountriesByServiceParams { "service": string; "dtype": string; "dcount"?: number; "operator_prices"?: number }
+export type RentalGetCountriesByServiceResponse = { "status"?: number; "data"?: Record<string, { "service_name"?: string; "price"?: string; "procent_days"?: string; "procent"?: string; "day_step"?: string; "country"?: string; "phoneAmount"?: number; "service"?: string; "totalCount"?: number; "count"?: Record<string, number>; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }>; "catalogue_rate"?: { "operator"?: string; "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }; "voiceCount"?: (number | Record<string, number>) }>; "msg"?: string };
+export interface RentalGetCountriesByServiceParams { "service": string; "dtype": string; "dcount"?: number; "operator_prices"?: number; "voicecount"?: 0 | 1 }
 
 export type RentalGetDataResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "count"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number }>; "totalAmount"?: number }; "msg"?: string };
 export interface RentalGetDataParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string }
 
-export type RentalGetDataWithProvidersResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number; "count"?: Record<string, number>; "totalCount"?: number; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }> }>; "totalAmount"?: number; "allOperators"?: Array<string> }; "msg"?: string };
-export interface RentalGetDataWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string; "operator_prices"?: number }
+export type RentalGetDataWithProvidersResponse = { "status"?: number; "data"?: { "services"?: Array<{ "name"?: string; "service"?: string; "price_day"?: number; "img"?: string; "procent_days"?: number; "procent"?: number; "day_step"?: number; "count"?: Record<string, number>; "totalCount"?: number; "operator_prices"?: Record<string, { "price_day"?: number; "day_step"?: number; "procent"?: number; "procent_days"?: number; "total_price"?: number }>; "voiceCount"?: Record<string, number> }>; "totalAmount"?: number; "allOperators"?: Array<string> }; "msg"?: string };
+export interface RentalGetDataWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number; "extend"?: string; "operator_prices"?: number; "voicecount"?: 0 | 1 }
 
 export type RentalGetCountResponse = { "status"?: number; "data"?: (Record<string, number> | number); "msg"?: string };
 export interface RentalGetCountParams { "country": string; "dtype"?: string; "dcount"?: number }
 
-export type RentalGetCountWithProvidersResponse = { "status"?: number; "data"?: Record<string, { "Amount"?: Record<string, number>; "Total"?: number }>; "msg"?: string };
-export interface RentalGetCountWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number }
+export type RentalGetCountWithProvidersResponse = { "status"?: number; "data"?: Record<string, { "Amount"?: Record<string, number>; "Total"?: number; "AmountVoice"?: Record<string, number> }>; "msg"?: string };
+export interface RentalGetCountWithProvidersParams { "country": string; "dtype"?: string; "dcount"?: number; "voicecount"?: 0 | 1 }
 
 export type RentalGetMultiServiceCountResponse = { "status"?: number; "data"?: { "count"?: number }; "msg"?: string };
 export interface RentalGetMultiServiceCountParams { "country": string; "services": string; "dtype": string; "dcount": number }
@@ -105,15 +105,15 @@ export type RentalGetMinimumPaypalDaysResponse = { "status"?: number; "data"?: {
 export interface RentalGetMinimumPaypalDaysParams { "country": string; "service": string }
 
 export type RentalCreateResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: (number | string) }; "msg"?: string };
-export interface RentalCreateParams { "dtype": string; "dcount": number; "country": string; "service": string; "provider"?: string; "partner_key"?: string }
+export interface RentalCreateParams { "dtype": string; "dcount": number; "country": string; "service": string; "provider"?: string; "partner_key"?: string; "voice"?: -1 | 0 | 1 }
 
 export type RentalCreateMultiResponse = { "status"?: number; "data"?: Array<({ "id"?: number; "pnumber"?: string; "ccode"?: string; "service"?: string; "until"?: (number | string) } | string)>; "msg"?: string };
-export interface RentalCreateMultiParams { "dtype": string; "dcount": number; "country": string; "services": string; "provider"?: string; "partner_key"?: string }
+export interface RentalCreateMultiParams { "dtype": string; "dcount": number; "country": string; "services": string; "provider"?: string; "partner_key"?: string; "voice"?: -1 | 0 | 1 }
 
 export type RentalAddServiceToOrderResponse = { "status"?: number; "data"?: { "id"?: number; "pnumber"?: string; "service"?: string; "until"?: number } };
 export interface RentalAddServiceToOrderParams { "id": number; "service": string; "pnumber": string; "rent_days"?: number }
 
-export type RentalGetOrdersResponse = { "status"?: number; "data"?: Array<{ "id"?: number; "scode"?: string; "sname"?: string; "state"?: number; "pnumber"?: string; "ccode"?: string; "cname"?: string; "hasnewsms"?: boolean; "until"?: number; "canprolong"?: boolean; "canprolongmax"?: number; "canprolonguntil"?: number; "lastonline"?: number; "provider"?: string }> };
+export type RentalGetOrdersResponse = { "status"?: number; "data"?: Array<{ "id"?: number; "scode"?: string; "sname"?: string; "state"?: number; "pnumber"?: string; "ccode"?: string; "cname"?: string; "hasnewsms"?: boolean; "until"?: number; "canprolong"?: boolean; "canprolongmax"?: number; "canprolonguntil"?: number; "lastonline"?: number; "provider"?: string; "voice"?: boolean | null }> };
 export type RentalGetOrdersParams = Record<string, never>;
 
 export type RentalActivateResponse = { "status"?: number; "data"?: Array<{ "id"?: number }> };
