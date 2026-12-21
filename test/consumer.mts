@@ -1,5 +1,14 @@
 import { SMSPVA, isPending } from 'smspva-sdk';
 const client = new SMSPVA({ apiKey: 'example' });
+const stock = await client.rental.getCountriesByService({service:'opt20',dtype:'week',voicecount:1});
+const calls: number | Record<string,number> | undefined = stock.data?.UK?.voiceCount;
+const capability: boolean | null | undefined = (await client.rental.getOrders()).data?.[0]?.voice;
+void calls; void capability;
+await client.rental.create({dtype:'week',dcount:1,country:'UK',service:'opt20',voice:-1});
+// @ts-expect-error Rental uses different voice modes than Activation V2.
+await client.rental.create({dtype:'week',dcount:1,country:'UK',service:'opt20',voice:2});
+// @ts-expect-error The stock query only accepts 0 or 1.
+await client.rental.getCountWithProviders({country:'UK',voicecount:-1});
 const compact = await client.activation.getAllNumberCountsCompact();
 const byCountry = await client.activation.getCountryNumberCountsCompact({ country: 'ua' });
 const count: number | undefined = compact.data[0]?.Services.opt20;

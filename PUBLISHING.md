@@ -1,6 +1,6 @@
 # Publishing to npm
 
-The package is `smspva-sdk`; version 0.1.0 uses the `latest` distribution tag; future prereleases must use `alpha`.
+The package is `smspva-sdk`; version 0.2.0 uses the `latest` distribution tag; future prereleases must use `alpha`.
 
 ## Initial publication
 
@@ -17,4 +17,4 @@ Configure a GitHub trusted publisher for `SMSPVA/smspva-js`, workflow `publish.y
 3. Review the build, tests, declarations and tarball before approving deployment to `npm`.
 4. The publishing job uploads the checked tarball under the `latest` tag. Verify installation from the registry before announcing the release.
 
-Do not overwrite a published version or move an existing release tag. Version 0.1.0 uses `latest`; future prereleases must select an appropriate prerelease tag.
+Do not overwrite a published version or move an existing release tag. Version 0.2.0 uses `latest`; future prereleases must select an appropriate prerelease tag.

@@ -22,6 +22,31 @@ async function mock(t) {
   const client=new SMSPVA({apiKey:secret,activationBaseUrl:base,rentalBaseUrl:base,emailBaseUrl:base});
   return {state,received,client,base};
 }
+test('rental modes preserve omission, zero, SMS only and actual number capabilities', async t=>{
+  const {client,state,received}=await mock(t);
+  state.body={status:1,data:[]};
+  const order={country:'UK',dtype:'week',dcount:1,service:'opt20',provider:'EE_UK'};
+  for(const voice of [undefined,0,-1,1]){
+    await client.rental.create({...order,voice});
+    const query=received.at(-1).url.searchParams;
+    assert.equal(query.get('voice'),voice===undefined?null:String(voice));
+    assert.equal(query.get('provider'),'EE_UK');
+  }
+  await client.rental.getCountWithProviders({country:'UK',voicecount:0});
+  assert.equal(received.at(-1).url.searchParams.get('voicecount'),'0');
+  await client.rental.getCountWithProviders({country:'UK'});
+  assert.equal(received.at(-1).url.searchParams.has('voicecount'),false);
+  const before=received.length;
+  await assert.rejects(client.rental.create({...order,voice:2}),ValidationError);
+  await assert.rejects(client.rental.getCountWithProviders({country:'UK',voicecount:-1}),ValidationError);
+  assert.equal(received.length,before);
+  state.body={status:1,data:[{voice:null},{voice:false},{voice:true}]};
+  assert.deepEqual(await client.rental.getOrders(),state.body);
+  state.body={status:0,msg:'Voice unavailable for this service'};
+  await assert.rejects(client.rental.create({...order,voice:1}),ApiError);
+  assert.equal(received.length,before+2);
+});
+
 test('compact counts preserve country casing and empty results without server-added query parameters', async t => {
   const {state,received,client}=await mock(t);
   state.body={statusCode:200,data:[]};

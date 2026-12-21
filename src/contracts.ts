@@ -737,6 +737,20 @@ export const operations: Record<string, Operation> = {
           "type": "integer",
           "example": 1
         }
+      },
+      {
+        "name": "voicecount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
       }
     ],
     "action": "get_country_by_service",
@@ -850,6 +864,20 @@ export const operations: Record<string, Operation> = {
           "type": "integer",
           "example": 1
         }
+      },
+      {
+        "name": "voicecount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
       }
     ],
     "action": "getdataWithProviders",
@@ -935,6 +963,20 @@ export const operations: Record<string, Operation> = {
         "schema": {
           "example": 1,
           "type": "integer"
+        }
+      },
+      {
+        "name": "voicecount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
         }
       }
     ],
@@ -1107,6 +1149,21 @@ export const operations: Record<string, Operation> = {
           "type": "string",
           "example": "partnerkeyhere"
         }
+      },
+      {
+        "name": "voice",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            -1,
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
       }
     ],
     "action": "create",
@@ -1176,6 +1233,21 @@ export const operations: Record<string, Operation> = {
         "schema": {
           "type": "string",
           "example": "partnerkeyhere"
+        }
+      },
+      {
+        "name": "voice",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            -1,
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
         }
       }
     ],
