@@ -686,7 +686,22 @@ export const operations: Record<string, Operation> = {
     "method": "GET",
     "baseUrl": "https://smspva.com",
     "auth": "none",
-    "params": [],
+    "params": [
+      {
+        "name": "exclusive",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
+      }
+    ],
     "action": "get_default_services",
     "pending": false,
     "noStock": false,
@@ -803,6 +818,20 @@ export const operations: Record<string, Operation> = {
           "type": "string",
           "example": "1"
         }
+      },
+      {
+        "name": "exclusive",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
       }
     ],
     "action": "getdata",
@@ -878,6 +907,20 @@ export const operations: Record<string, Operation> = {
           "default": 0,
           "example": 1
         }
+      },
+      {
+        "name": "exclusive",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
       }
     ],
     "action": "getdataWithProviders",
@@ -920,6 +963,20 @@ export const operations: Record<string, Operation> = {
         "schema": {
           "example": 1,
           "type": "integer"
+        }
+      },
+      {
+        "name": "exclusive",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
         }
       }
     ],
@@ -967,6 +1024,20 @@ export const operations: Record<string, Operation> = {
       },
       {
         "name": "voicecount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0,
+          "example": 1
+        }
+      },
+      {
+        "name": "exclusive",
         "in": "query",
         "required": false,
         "schema": {

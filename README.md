@@ -11,7 +11,7 @@ Requires Node.js 22.16 or later. Uses native fetch and has no runtime dependenci
 ```sh
 npm install smspva-sdk
 # Or pin this release:
-npm install smspva-sdk@0.2.0
+npm install smspva-sdk@0.3.0
 ```
 
 ## API coverage
@@ -176,3 +176,17 @@ const stock = await client.rental.getCountWithProviders({ country: "UK", dtype: 
 With `voicecount=1`, the result includes `AmountVoice` per operator. Subtract it from `Amount` for SMS-only stock. A missing operator in the voice breakdown counts as zero. The other rental catalogs use `voiceCount`.
 
 For single or multi-service creation, omit `voice` or use `0` for any number, `-1` for SMS only, and `1` for SMS and calls. Service restrictions apply even when stock is positive. One unsupported service rejects the entire voice request. Check the assigned number in `orders` where `voice` can be true, false or null (unknown). Rental modes differ from Activation V2.
+
+## Full Number Exclusive (opt5001)
+
+Rental catalogs and stock totals exclude `opt5001` by default. Set `exclusive=1` to include it where available. This example checks prices for two weeks in the UK without placing an order.
+
+```typescript
+const catalog = await client.rental.getDataWithProviders({
+  country: "UK", dtype: "week", dcount: 2, operator_prices: 1, exclusive: 1
+});
+```
+
+Use `operator_prices[provider].total_price` for your chosen provider. The first seven days use the `opt5001` rate. From day eight, the `opt5000` rate applies for that country and provider. Extensions and restorations always use that rate and keep the exclusive benefits. Multiplying `price_day` by the full duration can overstate the price.
+
+For `get_country_by_service` and `create`, specify `service=opt5001` directly. Neither requires `exclusive`. The paid `create_multi` operation accepts neither `opt5000` nor `opt5001` in any mode.

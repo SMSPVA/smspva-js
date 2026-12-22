@@ -22,6 +22,19 @@ async function mock(t) {
   const client=new SMSPVA({apiKey:secret,activationBaseUrl:base,rentalBaseUrl:base,emailBaseUrl:base});
   return {state,received,client,base};
 }
+test('exclusive is opt-in and preserves explicit zero', async t=>{
+  const {client,state,received}=await mock(t);
+  state.body={status:1,data:[]};
+  await client.rental.getDefaultServices();
+  assert.equal(received.at(-1).url.searchParams.has('exclusive'),false);
+  await client.rental.getDefaultServices({exclusive:0});
+  assert.equal(received.at(-1).url.searchParams.get('exclusive'),'0');
+  await client.rental.getDataWithProviders({country:'UK',dtype:'week',dcount:2,operator_prices:1,exclusive:1});
+  assert.equal(received.at(-1).url.searchParams.get('exclusive'),'1');
+  await assert.rejects(client.rental.getDefaultServices({exclusive:2}),ValidationError);
+  assert.equal(received.length,3);
+});
+
 test('rental modes preserve omission, zero, SMS only and actual number capabilities', async t=>{
   const {client,state,received}=await mock(t);
   state.body={status:1,data:[]};

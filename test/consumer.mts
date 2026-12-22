@@ -9,6 +9,12 @@ await client.rental.create({dtype:'week',dcount:1,country:'UK',service:'opt20',v
 await client.rental.create({dtype:'week',dcount:1,country:'UK',service:'opt20',voice:2});
 // @ts-expect-error The stock query only accepts 0 or 1.
 await client.rental.getCountWithProviders({country:'UK',voicecount:-1});
+await client.rental.getDefaultServices();
+await client.rental.getDefaultServices({exclusive:1});
+// @ts-expect-error The catalog only accepts 0 or 1.
+await client.rental.getDefaultServices({exclusive:2});
+// @ts-expect-error Direct service lookups do not accept exclusive.
+await client.rental.getCountriesByService({service:'opt5001',exclusive:1});
 const compact = await client.activation.getAllNumberCountsCompact();
 const byCountry = await client.activation.getCountryNumberCountsCompact({ country: 'ua' });
 const count: number | undefined = compact.data[0]?.Services.opt20;
